@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Reframe — The Future of Drug Discovery Is AI-Assisted — BEP Research</title>
+<meta name="description" content="The Reframe: The Lab Is a Loop — from Ben Pouladian's primer on the AI biolab stack." />
+<link rel="canonical" href="https://www.bepresearch.com/primer/the-loop/" />
+<style>
+  :root{--bg:#09090b;--ink:#e6e6e6;--mut:#8a8a92;--hair:#1f1f23;--cy:#22d3ee;--am:#ffb800;--card:#0a0a0a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    font-size:1.15rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  a{color:var(--cy);text-decoration:none} a:hover{text-decoration:underline}
+  .topbar{border-bottom:1px solid var(--hair);position:sticky;top:0;background:rgba(9,9,11,.92);
+    backdrop-filter:blur(6px);z-index:5}
+  .topbar .in{max-width:720px;margin:0 auto;padding:12px 22px;display:flex;justify-content:space-between;
+    align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;letter-spacing:.04em}
+  .topbar .mark{color:var(--cy);font-weight:700;letter-spacing:.12em}
+  .topbar .doc{color:var(--mut)}
+  main{max-width:720px;margin:0 auto;padding:44px 22px 90px}
+  .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;
+    letter-spacing:.16em;font-size:.68rem;color:var(--mut);margin:0 0 12px}
+  .eyebrow b{color:var(--cy);font-weight:600}
+  h1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
+    font-weight:800;font-size:2.15rem;line-height:1.12;letter-spacing:-.02em;margin:0 0 .5rem;text-wrap:balance}
+  h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
+    font-weight:700;font-size:1.4rem;line-height:1.2;margin:2.2rem 0 .3rem;text-wrap:balance}
+  h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
+    font-weight:700;font-size:1.12rem;margin:1.7rem 0 .2rem;color:#d8d8dd}
+  p{margin:1rem 0} strong{color:#fff;font-weight:700} em{font-style:italic}
+  ul,ol{padding-left:1.2rem} li{margin:.4rem 0}
+  figure.fig{margin:2rem 0;border:1px solid var(--hair);border-radius:10px;overflow:hidden;background:var(--card)}
+  figure.fig img{display:block;width:100%;height:auto}
+  figure.fig figcaption{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;
+    color:var(--mut);padding:10px 14px;border-top:1px solid var(--hair);line-height:1.45}
+  .maplink{display:block;margin:2rem 0;padding:16px 18px;border:1px solid rgba(34,211,238,.3);
+    border-radius:10px;background:linear-gradient(120deg,#07171b,#0a0a0a);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:var(--cy)}
+  .maplink b{color:#fff}
+  .gate{margin:2.6rem 0 0;padding:20px;border:1px solid #3a2f14;border-radius:12px;background:#14100a}
+  .gate .lbl{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;
+    letter-spacing:.14em;font-size:.7rem;font-weight:700;color:var(--am)}
+  .gate p{margin:.5rem 0 0;color:#cbb98f}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:3rem;
+    border-top:1px solid var(--hair);padding-top:1.4rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem}
+  .nav a{max-width:46%} .nav .nx{text-align:right;margin-left:auto}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.6rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem}
+  .tools a{padding:8px 12px;border:1px solid var(--hair);border-radius:8px;color:var(--ink)}
+  .tools a:hover{border-color:var(--cy);text-decoration:none}
+  .disc{color:var(--mut);font-size:.85rem;border-top:1px solid var(--hair);margin-top:2.4rem;padding-top:1rem}
+  @media(max-width:520px){body{font-size:1.06rem} h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in"><span class="mark">BEP RESEARCH</span>
+<a class="doc" href="/primer/">The Future of Drug Discovery ↑</a></div></div>
+<main>
+<p class="eyebrow">Part One · <b>How the Lab Works</b></p>
+<h1>The Reframe: The Lab Is a Loop</h1>
+<p>Start with the mental model, because it organizes everything that follows. A modern discovery lab is no longer a room full of benches. It is a closed loop with four steps, and the whole industry is a race to spin that loop faster.</p><p><strong>Design:</strong> an AI proposes a molecule, a protein, an experiment. <strong>Make:</strong> the candidate is physically synthesized. <strong>Test:</strong> instruments measure what it actually does. <strong>Learn:</strong> the results feed back and sharpen the next design. Design, Make, Test, Learn. Every self-driving lab, every AI-drug-discovery startup, every pharma automation program is an attempt to run that cycle with less human hand and shorter turnaround.</p><figure class="fig"><img alt="A circular diagram of four nodes, Design, Make, Test (enlarged, amber), Learn, connected by clockwise arrows, Test drawn largest to signal the bottleneck." loading="lazy" src="/primer/assets/ai_science_primer_loop.png"/><figcaption>The Design-Make-Test-Learn loop. Test is drawn largest on purpose.</figcaption></figure><p>The market gets one thing backwards about that loop. Venture money, headlines, and the Nobel Prize all flow to Design, to the model. And Design is real. But it is also the least constrained step in the cycle. Structure-prediction models diffuse in months, every serious lab rents the same GPUs, and the algorithms are close to a public good.</p><p>The binding constraint is Test. A model can propose a billion molecules for the cost of electricity. Finding out which ones actually bind, fold, permeate, and do not kill a cell still requires physically measuring them, one assay at a time, on instruments that cost as much as houses and are built by a handful of companies. The scarce input to a great biology model is not compute. It is measured experimental data at scale, and that data comes out of the measurement layer. The evidence through the rest of this primer points the same way, so I will say it plainly and let the stack earn it: <strong>the moat is the measurement.</strong></p><p>Readers of this letter will recognize the shape. The bottleneck is rarely the layer the market is staring at; it migrated from the GPU to memory, packaging, and power in the datacenter. The same logic applied to the lab points at the instruments.</p><figure class="fig"><img alt='Horizontal bars scoring nine biolab layers 0-5 on a bottleneck scale; Test tops out amber at 5/5, Discoverers labeled "buy the suppliers."' loading="lazy" src="/primer/assets/ai_science_primer_bottleneck.png"/><figcaption>An editorial bottleneck score by layer (capacity concentration and how hard a layer is to replicate, not company quality). Test is the moat.</figcaption></figure>
+
+
+<div class="nav"><a href="/primer/how-drugs-are-made/">← How a Drug Actually Gets Made (and Why It's So Hard)</a><a class="nx" href="/primer/why-now/">Why Now →</a></div>
+<div class="tools">
+  <a href="/primer/the-future-of-drug-discovery.pdf">↓ Download the full primer (PDF)</a>
+  <a href="https://tools.bepresearch.com/lab-05dbe33a/">↗ The interactive biolab map</a>
+  <a href="/primer/">≡ All chapters</a>
+</div>
+<p class="disc">© BEP Holdings · Ben Pouladian. Research and commentary, not investment or medical advice.</p>
+</main>
+</body>
+</html>

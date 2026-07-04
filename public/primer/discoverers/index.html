@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>The Discoverers — The Future of Drug Discovery Is AI-Assisted — BEP Research</title>
+<meta name="description" content="The Discoverers — The Tenants Who Run the Loop to Find Drugs — from Ben Pouladian's primer on the AI biolab stack." />
+<link rel="canonical" href="https://www.bepresearch.com/primer/discoverers/" />
+<style>
+  :root{--bg:#09090b;--ink:#e6e6e6;--mut:#8a8a92;--hair:#1f1f23;--cy:#22d3ee;--am:#ffb800;--card:#0a0a0a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    font-size:1.15rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  a{color:var(--cy);text-decoration:none} a:hover{text-decoration:underline}
+  .topbar{border-bottom:1px solid var(--hair);position:sticky;top:0;background:rgba(9,9,11,.92);
+    backdrop-filter:blur(6px);z-index:5}
+  .topbar .in{max-width:720px;margin:0 auto;padding:12px 22px;display:flex;justify-content:space-between;
+    align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;letter-spacing:.04em}
+  .topbar .mark{color:var(--cy);font-weight:700;letter-spacing:.12em}
+  .topbar .doc{color:var(--mut)}
+  main{max-width:720px;margin:0 auto;padding:44px 22px 90px}
+  .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;
+    letter-spacing:.16em;font-size:.68rem;color:var(--mut);margin:0 0 12px}
+  .eyebrow b{color:var(--cy);font-weight:600}
+  h1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
+    font-weight:800;font-size:2.15rem;line-height:1.12;letter-spacing:-.02em;margin:0 0 .5rem;text-wrap:balance}
+  h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
+    font-weight:700;font-size:1.4rem;line-height:1.2;margin:2.2rem 0 .3rem;text-wrap:balance}
+  h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
+    font-weight:700;font-size:1.12rem;margin:1.7rem 0 .2rem;color:#d8d8dd}
+  p{margin:1rem 0} strong{color:#fff;font-weight:700} em{font-style:italic}
+  ul,ol{padding-left:1.2rem} li{margin:.4rem 0}
+  figure.fig{margin:2rem 0;border:1px solid var(--hair);border-radius:10px;overflow:hidden;background:var(--card)}
+  figure.fig img{display:block;width:100%;height:auto}
+  figure.fig figcaption{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;
+    color:var(--mut);padding:10px 14px;border-top:1px solid var(--hair);line-height:1.45}
+  .maplink{display:block;margin:2rem 0;padding:16px 18px;border:1px solid rgba(34,211,238,.3);
+    border-radius:10px;background:linear-gradient(120deg,#07171b,#0a0a0a);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:var(--cy)}
+  .maplink b{color:#fff}
+  .gate{margin:2.6rem 0 0;padding:20px;border:1px solid #3a2f14;border-radius:12px;background:#14100a}
+  .gate .lbl{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;
+    letter-spacing:.14em;font-size:.7rem;font-weight:700;color:var(--am)}
+  .gate p{margin:.5rem 0 0;color:#cbb98f}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:3rem;
+    border-top:1px solid var(--hair);padding-top:1.4rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem}
+  .nav a{max-width:46%} .nav .nx{text-align:right;margin-left:auto}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.6rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem}
+  .tools a{padding:8px 12px;border:1px solid var(--hair);border-radius:8px;color:var(--ink)}
+  .tools a:hover{border-color:var(--cy);text-decoration:none}
+  .disc{color:var(--mut);font-size:.85rem;border-top:1px solid var(--hair);margin-top:2.4rem;padding-top:1rem}
+  @media(max-width:520px){body{font-size:1.06rem} h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in"><span class="mark">BEP RESEARCH</span>
+<a class="doc" href="/primer/">The Future of Drug Discovery ↑</a></div></div>
+<main>
+<p class="eyebrow">Part Two · The Stack · <b>Layer 9 of 9</b></p>
+<h1>The Discoverers — The Tenants Who Run the Loop to Find Drugs</h1>
+<p>At the top of the stack sit the companies everyone actually reads about: the AI-native drug hunters. They are the tenants of the machine this primer has described, assembling the models, the synthesis, the measurement, and the data into a single engine pointed at one goal, finding medicines faster and cheaper than the industry's dismal historical odds. They are also, for an investor, the most seductive and the most dangerous names in the entire field, because they wrap the binary risk of biotech inside the margins and narrative of software. Understanding why requires understanding how they actually make money, which is where we start.</p><h3>Two Business Models Wearing the Same Clothes</h3><p>Almost every company in this layer is one of two things, or an uneasy blend of both, and the distinction determines everything about how it should be valued.</p><p>The first archetype is the <strong>platform</strong> company. It builds a discovery engine and monetizes the engine itself, licensing the software, running discovery for many partners, collecting fees and milestones across a portfolio of programs it does not fully own. Revenue is recurring and diversified, closer to software or tooling than to biotech. A platform can be judged on adoption, partnerships, and the breadth of its pipeline, and it does not live or die on any single molecule.</p><p>The second archetype is the <strong>asset</strong> company. It uses its AI to build its own proprietary drug pipeline and captures value the old-fashioned way: by owning drugs that, if approved, are worth billions, and if they fail, are worth nothing. This is biotech economics, binary, lumpy, and brutal. The AI is a means; the drug is the product.</p><p>The trouble is that most companies in this layer present as platforms while being valued, ultimately, on their assets. A brilliant discovery engine still has to produce a molecule that survives Phase 2, and as the earlier chapter on the drug pipeline made clear, roughly nine in ten candidates that reach the clinic fail, most of them in Phase 2, for lack of efficacy, after most of the money is spent. No model yet built has repealed that statistic. An AI-designed drug that binds its target perfectly still fails if the target turns out not to drive the disease. This is the hard truth that anchors the whole layer: a platform can be genuinely excellent and its lead asset can still die in the clinic, and the market will punish the stock as if the platform never worked.</p><h3>The Data Flywheel, One More Time</h3><p>The most durable edge a discoverer can have is not its model, models diffuse, as the Design chapter argued, but its proprietary data. A company that owns a way to generate experimental data no one else has, at a scale no one else can match, feeds a model that competitors cannot replicate no matter how good their algorithms are. The measurement produces the data, the data trains the model, the model prioritizes the next measurements, and the loop compounds. This is why the strongest discoverers are the ones that own a piece of the measurement layer, not just the design layer. The company that owns the "hardware tested them" step owns the flywheel.</p><h3>Deal Economics: How Partnerships Fund and Validate</h3><p>Before a discoverer has an approved drug, which may be never, it survives on <strong>partnerships</strong> with large pharma. The structure is standard: an <strong>upfront</strong> payment when the deal is signed, a series of <strong>milestone</strong> payments as a program hits development and regulatory markers, and <strong>royalties</strong> on eventual sales. These deals do two things at once. They fund the discoverer with non-dilutive cash, and they serve as third-party validation, when a Lilly or a Novartis writes a large check and stakes a program on a startup's engine, it is a credible signal that the engine is real. The size and quality of a discoverer's partnerships are often a better read on its platform than any self-reported metric.</p><h3>The Roster, Public and Private</h3><p><strong>The public pure-plays</strong> are where investors can actually participate, and they span the platform-to-asset spectrum:</p><ul>
+<li><strong>Schrödinger (SDGR)</strong>, met in the Design layer, is the most platform-like: a physics-and-ML software business with an owned pipeline bolted on as upside.</li>
+<li><strong>Recursion (RXRX)</strong> is the highest-profile data-flywheel bet, an industrialized wet lab generating vast phenomics datasets (images of how cells respond to compounds) to train its models, strengthened by its merger with Exscientia and backed by NVIDIA. It is the purest listed expression of "platform, not a drug," and it trades with the volatility that implies.</li>
+<li><strong>AbCellera (ABCL)</strong> is an antibody-discovery engine with a royalty-bearing model, optionality across many partnered programs rather than a bet on one asset, which makes it structurally more platform than asset. <strong>Absci (ABSI)</strong> uses generative AI to design antibodies and validate them in its own wet lab.</li>
+<li><strong>Tempus AI (TEM)</strong> is a data-layer play more than a drug hunter, a multimodal clinical-and-molecular dataset that trains diagnostic and discovery models, monetized across many customers.</li>
+<li>Two 2026 IPOs extended the public set: <strong>Eikon Therapeutics (EIKN)</strong>, built on single-molecule imaging to watch drugs act on proteins in living cells (founded by a Nobel laureate), and <strong>Generate:Biomedicines (GENB)</strong>, whose Chroma generative model designs proteins across modalities.</li>
+</ul><p><strong>The private leaders</strong> are, frustratingly, where the frontier and the best science mostly live:</p><ul>
+<li><strong>Isomorphic Labs</strong> is the flagship, the DeepMind spinout built on the AlphaFold lineage, which raised roughly $2.1 billion and signed target-rich partnerships with Eli Lilly, Novartis, and Johnson &amp; Johnson. It is the clearest "AI biolab" tenant in existence, and it cannot be bought publicly.</li>
+<li><strong>Xaira</strong> (launched with around $1 billion), <strong>insitro</strong> (machine learning grounded in large in-house functional-genomics data), <strong>Genesis Therapeutics</strong> (deep learning for hard small-molecule targets), <strong>Iambic</strong> (physics-informed models, with a candidate already in Phase 1), <strong>Chai Discovery</strong>, and <strong>Cradle</strong> round out a private cohort collectively holding many billions in capital.</li>
+</ul><p><strong>China</strong> has produced two names worth knowing. <strong>Insilico Medicine (2179.HK)</strong> runs an end-to-end platform (Pharma.AI) and reached a milestone the company describes as a first: Rentosertib, which Insilico says is the first drug with both an AI-generated target and an AI-generated molecule to reach a Phase IIa clinical trial. Treat the "first" as the company’s framing, but the underlying fact, an AI-originated candidate in mid-stage trials, is real evidence that the full loop can produce a clinical candidate. <strong>XtalPi (2228.HK)</strong> pairs quantum-physics simulation with AI and lab robotics. Both carry the China regulatory overhang discussed elsewhere.</p><p><strong>The incumbents</strong> are not spectators, and this is the most important point for a risk-conscious investor. <strong>Eli Lilly (LLY)</strong> is the most aggressive of the large pharmas, running federated AI programs on NVIDIA's stack (its TuneLab platform) and, as of February 2026, its own LillyPod supercomputer, a 1,016-GPU NVIDIA Blackwell DGX SuperPOD built to train proprietary models on data from more than a billion dollars of internal experiments, while its GLP-1 franchise generates the cash to fund it. Note what Lilly chose to build versus buy: it rented nothing on the data side and spent its own capital standing up LillyPod, because the GPUs are a purchase order and the billion-dollars-of-experiments dataset behind them is not. That combination, an AI program backed by one of the strongest cash engines in the industry, makes Lilly the least binary way to own the theme, because you are not betting the company on a single readout. <strong>Novartis (NVS)</strong> and <strong>Johnson &amp; Johnson (JNJ)</strong> are renting the leading external engines (both are Isomorphic partners), and <strong>Roche/Genentech (RHHBY)</strong> runs deep internal efforts. The incumbents have what the startups lack: the data, the clinical infrastructure, the balance sheet to absorb failures, and the distribution to monetize a win.</p><h3>The Read on the Tenants</h3><p>The discoverers carry the field's asymmetric upside, a genuinely AI-designed blockbuster would reprice the whole category, and its genuine binary risk, since most of them are, underneath the software gloss, betting on drugs that will probably fail. Three practical conclusions follow. The AI-armed incumbent, Lilly above all, is the least-binary way to own the theme, because a diversified pharma with a cash engine survives the failures that would sink a single-asset startup. The public pure-plays (Recursion, AbCellera, Absci, Tempus) are the higher-beta "platform, not a drug" bets, appropriate in small size and with clear eyes about the clinical odds. And the best privates, Isomorphic, Xaira, insitro, are simply not investable on the public tape, which is the recurring lesson of this entire primer. When the most exciting tenants are private and the ones you can buy are binary, the durable trade is to own the layers every tenant has to rent from: the measurement, the data, the reagents, and the compute that get consumed whether the drug works or not. You would rather sell picks to all the miners than bet on which one strikes gold.</p><p><em>That is the machine, end to end. Below the paywall: the investment framework that falls out of it, and <strong>the AI-Science Basket</strong>, a proposed twenty-name book with weights, tiered from the measurement core to the tenant optionality, the one-line case for each, the concentration risk the tiers hide, the bear case that could break the whole thesis (including the one that inverts it), and the specific catalysts I am watching. If you take one idea from the free section, take this: the money is not in guessing the drug, it is in owning the bench that every guess has to run on.</em></p>
+<a class="maplink" href="https://tools.bepresearch.com/lab-05dbe33a/?layer=discoverers">↗ Explore the <b>Discoverers</b> layer in the interactive map — every company in this layer, public and private, in one view.</a>
+<div class="gate"><span class="lbl">The investment case is behind the paywall</span><p>Part Three — the framework, the twenty-name AI-Science Basket with tiers and weights, and the ranked bear case — is the paid trade. <a href="https://bepresearch.substack.com/">Read it on Substack →</a></p></div>
+<div class="nav"><a href="/primer/cloudlab/">← The Cloud Lab</a><a class="nx" href="/primer/">All chapters ≡</a></div>
+<div class="tools">
+  <a href="/primer/the-future-of-drug-discovery.pdf">↓ Download the full primer (PDF)</a>
+  <a href="https://tools.bepresearch.com/lab-05dbe33a/?layer=discoverers">↗ The interactive biolab map</a>
+  <a href="/primer/">≡ All chapters</a>
+</div>
+<p class="disc">© BEP Holdings · Ben Pouladian. Research and commentary, not investment or medical advice.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>The Future of Drug Discovery Is AI-Assisted — the primer — BEP Research</title>
+<meta name="description" content="Ben Pouladian's full-stack primer on the AI biolab: how a drug gets made, the nine-layer stack, and where the durable value sits. Free to read."/>
+<link rel="canonical" href="https://www.bepresearch.com/primer/"/>
+<style>
+  :root{--bg:#09090b;--ink:#e6e6e6;--mut:#8a8a92;--hair:#1f1f23;--cy:#22d3ee;--am:#ffb800}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Charter,"Iowan Old Style",Georgia,serif;font-size:1.16rem;line-height:1.65}
+  a{color:var(--cy);text-decoration:none} a:hover{text-decoration:underline}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  main{max-width:720px;margin:0 auto;padding:56px 22px 90px}
+  .eyebrow{font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.16em;
+    font-size:.68rem;color:var(--mut);margin:0 0 14px}
+  h1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;font-weight:800;
+    font-size:2.5rem;line-height:1.08;letter-spacing:-.02em;margin:0 0 .4rem;text-wrap:balance}
+  .dek{font-style:italic;color:#b7b7bd;font-size:1.28rem;margin:0 0 1.6rem;text-wrap:balance}
+  .intro{color:#cfcfd4} .intro p{margin:1rem 0} .intro strong{color:#fff}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:1.8rem 0 2.4rem;
+    font-family:ui-monospace,Menlo,monospace;font-size:.8rem}
+  .actions a{padding:10px 14px;border:1px solid var(--hair);border-radius:8px;color:var(--ink)}
+  .actions a.primary{border-color:var(--cy);color:var(--cy)}
+  .actions a:hover{border-color:var(--cy);text-decoration:none}
+  ul.toc{list-style:none;padding:0;margin:0;border-top:1px solid var(--hair)}
+  ul.toc li{padding:13px 2px;border-bottom:1px solid var(--hair)}
+  ul.toc li a{font-size:1.06rem}
+  ul.toc li.pl{font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.13em;
+    font-size:.68rem;color:var(--mut);border-bottom:none;padding:22px 0 4px}
+  .lyr{font-family:ui-monospace,Menlo,monospace;font-size:.64rem;color:var(--mut);
+    border:1px solid var(--hair);border-radius:5px;padding:1px 6px;margin-left:8px}
+  .gate{margin:2.4rem 0 0;padding:18px;border:1px solid #3a2f14;border-radius:12px;background:#14100a}
+  .gate .lbl{font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.14em;
+    font-size:.7rem;font-weight:700;color:var(--am)} .gate p{margin:.4rem 0 0;color:#cbb98f}
+  footer{color:#444;font-size:.8rem;margin-top:56px}
+</style></head>
+<body><main>
+  <p class="eyebrow">BEP Research · Free primer</p>
+  <h1>The Future of Drug Discovery Is AI-Assisted</h1>
+  <p class="dek">AI conquered language. Its next inflection is the wet lab, and the moat is the measurement.</p>
+  <div class="actions">
+    <a class="primary mono" href="/primer/how-drugs-are-made/">Start reading →</a>
+    <a class="mono" href="/primer/the-future-of-drug-discovery.pdf">↓ Download PDF</a>
+    <a class="mono" href="https://tools.bepresearch.com/lab-05dbe33a/">↗ Interactive map</a>
+  </div>
+  <div class="intro"><p>I did not come to drug discovery as an investor. I came to it after I lost both of my parents to cancer, and after watching a Phase 2 drug my mother needed stay just out of reach, close enough to have a name, too far to actually get. Standing in that gap, between a drug that exists and a patient who cannot reach it, is what turned a private grief into a question I could not put down: what is actually broken inside biotech, and is any of it about to change?</p><p>This primer is the long answer. I went looking with the same lens I bring to semiconductors, where I have spent years mapping the physical layers of the AI buildout, and I found the same structure hiding underneath biology. So I will be upfront that the conviction here is personal. The analysis is not. By the end you will have the whole map: every layer, every company, and where the real constraint sits. The people building this have a slogan for the moment:</p><p style="font-style:italic; font-size:1.05em; margin-top:1.5em;">“For the first time, biology has the chance to be an engineering discipline rather than a purely empirical one.”</p><p><em>A refrain now repeated by nearly every frontier-lab and instrument CEO pitching the AI-for-science trade in 2026.</em></p><p>Strip out the slogan and a real claim survives underneath it. For two hundred years, biology advanced by trial, luck, and the slow accretion of experiments. The real change is quieter than a model guessing a protein structure. It is that the loop between guessing and knowing is finally closing, and the machine on both ends of that loop is being rebuilt company by company, instrument by instrument, in a stack most technology investors have never looked at.</p><p>The market has decided the AI story is a compute story. It was right about the last three years, and I think it is about to be wrong about the next three. The token machine got built, the datacenter supply chain got repriced, and the picks-and-shovels of language-model training made fortunes. That trade is mature. The next one is quieter, older, and hides inside companies that make mass spectrometers and pipette tips.</p><p><strong>This is a primer, not a pitch. My aim is that by the end you understand the entire AI biolab as a system: every layer, who occupies it, and how the pieces feed each other. Only then, behind the paywall, where I think the money is and how I would express it in twenty names.</strong></p></div>
+  <ul class="toc">
+    <li class="pl">Part One · How the Lab Works</li>
+    <li><a href="/primer/how-drugs-are-made/">How a Drug Actually Gets Made (and Why It's So Hard)</a></li>
+    <li><a href="/primer/the-loop/">The Reframe: The Lab Is a Loop</a></li>
+    <li><a href="/primer/why-now/">Why Now: The Inflection Is Real, and It Is Dated</a></li>
+    <li class="pl">Part Two · The Stack, Layer by Layer</li>
+    <li><a href="/primer/design/">The Design Layer — Teaching a Computer to Invent a Molecule</a> <span class="lyr">map ↗</span></li>
+    <li><a href="/primer/make/">The Make Layer: Building What the AI Designed</a> <span class="lyr">map ↗</span></li>
+    <li><a href="/primer/test/">The Test Layer — Why Measurement Is the Moat</a> <span class="lyr">map ↗</span></li>
+    <li><a href="/primer/readout/">The Readout Layer: Reading Biology Directly</a> <span class="lyr">map ↗</span></li>
+    <li><a href="/primer/hands/">The Hands — Automation, Robotics, and the Orchestration Layer</a> <span class="lyr">map ↗</span></li>
+    <li><a href="/primer/reagents/">The Reagents Layer — The Recurring-Revenue Floor</a> <span class="lyr">map ↗</span></li>
+    <li><a href="/primer/learn/">The Learn Layer — Data, Software, and the Scarcest Asset in the Lab</a> <span class="lyr">map ↗</span></li>
+    <li><a href="/primer/cloudlab/">The Cloud Lab — Running the Whole Loop as a Service</a> <span class="lyr">map ↗</span></li>
+    <li><a href="/primer/discoverers/">The Discoverers — The Tenants Who Run the Loop to Find Drugs</a> <span class="lyr">map ↗</span></li>
+  </ul>
+  <div class="gate"><span class="lbl">The trade is on Substack</span>
+    <p>This primer is free. The investment case — the twenty-name AI-Science Basket and the ranked bears —
+    is the paid Part Three. <a href="https://bepresearch.substack.com/">Read it on Substack →</a></p></div>
+  <footer>© BEP Holdings · Ben Pouladian</footer>
+</main></body></html>

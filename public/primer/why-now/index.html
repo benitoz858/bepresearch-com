@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Why Now — The Future of Drug Discovery Is AI-Assisted — BEP Research</title>
+<meta name="description" content="Why Now: The Inflection Is Real, and It Is Dated — from Ben Pouladian's primer on the AI biolab stack." />
+<link rel="canonical" href="https://www.bepresearch.com/primer/why-now/" />
+<style>
+  :root{--bg:#09090b;--ink:#e6e6e6;--mut:#8a8a92;--hair:#1f1f23;--cy:#22d3ee;--am:#ffb800;--card:#0a0a0a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;
+    font-size:1.15rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  a{color:var(--cy);text-decoration:none} a:hover{text-decoration:underline}
+  .topbar{border-bottom:1px solid var(--hair);position:sticky;top:0;background:rgba(9,9,11,.92);
+    backdrop-filter:blur(6px);z-index:5}
+  .topbar .in{max-width:720px;margin:0 auto;padding:12px 22px;display:flex;justify-content:space-between;
+    align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;letter-spacing:.04em}
+  .topbar .mark{color:var(--cy);font-weight:700;letter-spacing:.12em}
+  .topbar .doc{color:var(--mut)}
+  main{max-width:720px;margin:0 auto;padding:44px 22px 90px}
+  .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;
+    letter-spacing:.16em;font-size:.68rem;color:var(--mut);margin:0 0 12px}
+  .eyebrow b{color:var(--cy);font-weight:600}
+  h1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
+    font-weight:800;font-size:2.15rem;line-height:1.12;letter-spacing:-.02em;margin:0 0 .5rem;text-wrap:balance}
+  h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
+    font-weight:700;font-size:1.4rem;line-height:1.2;margin:2.2rem 0 .3rem;text-wrap:balance}
+  h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,sans-serif;
+    font-weight:700;font-size:1.12rem;margin:1.7rem 0 .2rem;color:#d8d8dd}
+  p{margin:1rem 0} strong{color:#fff;font-weight:700} em{font-style:italic}
+  ul,ol{padding-left:1.2rem} li{margin:.4rem 0}
+  figure.fig{margin:2rem 0;border:1px solid var(--hair);border-radius:10px;overflow:hidden;background:var(--card)}
+  figure.fig img{display:block;width:100%;height:auto}
+  figure.fig figcaption{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.74rem;
+    color:var(--mut);padding:10px 14px;border-top:1px solid var(--hair);line-height:1.45}
+  .maplink{display:block;margin:2rem 0;padding:16px 18px;border:1px solid rgba(34,211,238,.3);
+    border-radius:10px;background:linear-gradient(120deg,#07171b,#0a0a0a);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;color:var(--cy)}
+  .maplink b{color:#fff}
+  .gate{margin:2.6rem 0 0;padding:20px;border:1px solid #3a2f14;border-radius:12px;background:#14100a}
+  .gate .lbl{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:uppercase;
+    letter-spacing:.14em;font-size:.7rem;font-weight:700;color:var(--am)}
+  .gate p{margin:.5rem 0 0;color:#cbb98f}
+  .nav{display:flex;justify-content:space-between;gap:12px;margin-top:3rem;
+    border-top:1px solid var(--hair);padding-top:1.4rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem}
+  .nav a{max-width:46%} .nav .nx{text-align:right;margin-left:auto}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.6rem;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem}
+  .tools a{padding:8px 12px;border:1px solid var(--hair);border-radius:8px;color:var(--ink)}
+  .tools a:hover{border-color:var(--cy);text-decoration:none}
+  .disc{color:var(--mut);font-size:.85rem;border-top:1px solid var(--hair);margin-top:2.4rem;padding-top:1rem}
+  @media(max-width:520px){body{font-size:1.06rem} h1{font-size:1.7rem}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in"><span class="mark">BEP RESEARCH</span>
+<a class="doc" href="/primer/">The Future of Drug Discovery ↑</a></div></div>
+<main>
+<p class="eyebrow">Part One · <b>How the Lab Works</b></p>
+<h1>Why Now: The Inflection Is Real, and It Is Dated</h1>
+<p>Primers should be honest about timing, because “eventually” is not a thesis. Four things happened between 2024 and 2026 that turned AI-for-science from a promise into a capital event.</p><p><strong>The Nobel.</strong> The 2024 Chemistry Nobel went to the people who built AlphaFold and modern computational protein design. That is the field certifying that the science works, which is the signal capital waits for before it commits at scale.</p><p><strong>The money.</strong> And it came. Per public reporting, Isomorphic Labs raised a $2.1B round; Xaira launched with roughly a billion dollars, the largest seed the sector has seen; Lila Sciences raised $550M to build “AI science factories”; and Terray, insitro, Genesis, Iambic, and Chai each raised nine figures. This is the same wall of capital that hit AI infrastructure in 2023, arriving one layer up the value chain.</p><figure class="fig"><img alt="Bar chart of select disclosed AI-bio raises 2024-26; Isomorphic's $2.1B highlighted amber, insitro shown at ~$643M cumulative." loading="lazy" src="/primer/assets/ai_science_primer_capital.png"/><figcaption>Select disclosed AI-bio raises, 2024-26. Illustrative and not exhaustive; figures per public reporting.</figcaption></figure><p><strong>The models crossed a threshold.</strong> Structure and interaction prediction went from research curiosity to daily tool. Protein language models are now designing functional proteins that work in the wet lab, most visibly Profluent's OpenCRISPR-1, an AI-designed gene editor, and the enzymes generated by EvolutionaryScale's ESM3. The generative step stopped being the joke and became the easy part, which is exactly why the bottleneck moved downstream.</p><p><strong>The substrate got built.</strong> NVIDIA laid the compute-and-model rails under the whole field: BioNeMo for model training and serving, Clara and Parabricks for imaging and genomics, plus a billion-dollar co-innovation lab with Eli Lilly and NVentures checks into the leading privates. It is selling the picks to the biologists now, the same way it sold them to the language labs.</p><p><strong>And this summer, the frontier labs themselves arrived.</strong> The clearest sign an inflection is real is who starts spending to own it. In June 2026 NVIDIA shipped its BioNeMo Agent Toolkit at the BIO convention, turning large language models into agents that call the field’s proven tools, protein folding, molecular docking, generative chemistry, on demand. OpenAI released LifeSci-Bench, a benchmark for how well models handle real life-science tasks. And Anthropic, the maker of Claude (the model I used to help assemble this primer), bought Coefficient Bio, a small team of ex-Genentech researchers, in a roughly \$400 million deal, its largest acquisition to date, then laid out its own drug-development ambitions in public, most concretely by shipping Claude Science on June 30, an “AI workbench for scientists” with sixty-plus built-in skills for genomics, proteomics, and structural biology, and integrations into NVIDIA’s BioNeMo toolkit. The revealing part is the deployment: Claude Science runs on the lab’s own infrastructure, so the sensitive data never leaves the building, the model company conceding in a product decision that the data is the one input it cannot have. NVIDIA, OpenAI, and Anthropic all moved into biology within a few weeks of each other; you do not get that kind of clustering at the start of a hype cycle, you get it when the people with the best information think the window is now.</p><p>And the data owners are not going quietly, which is itself the tell that the data is the asset. In early July 2026, on the All-In podcast, David Friedberg, who runs the crop-genomics company Ohalo, described Anthropic quietly approaching large life-sciences companies to pool their proprietary data into a new life-sciences model in exchange for early access and an NDA. His read, and, he said, the read of nearly everyone he had spoken with, was blunt: they are <em>“basically trying to commoditize everyone’s business.”</em> A drug company’s tens of billions of dollars of experiments produce proprietary measured data, and handing it to a model company to blend with everyone else’s gives away the one asset it actually owns. So they are saying no, and increasingly building their own models on their own data instead. That standoff is the whole primer playing out in real time: the people sitting on the data have worked out that it is the one scarce thing, and they are refusing to hand it over.</p><p>The inflection is not that a single drug got approved by an AI, and it is worth being precise: as of this writing, no fully AI-designed drug has yet won FDA approval. Anthropic itself said as much while making its case. The inflection is that the loop became industrial. And that gap, enormous model progress on one end, no approved drug on the other, is the whole thesis in miniature: the design step raced ahead, while the wet-lab step that actually validates a molecule, the measurement, is still the scarce, gating, valuable part. So let us walk the machine, layer by layer.</p><figure class="fig"><img alt="A vertical stack of nine labeled layers, Design, Make, Test, Readout, Hands, Reagents, Learn, Cloud Lab, Discoverers, each with example companies, and a heat bar showing Test hottest." loading="lazy" src="/primer/assets/ai_science_primer_stack.png"/><figcaption>The nine layers of the AI biolab, and where each sits on the bottleneck scale.</figcaption></figure>
+
+
+<div class="nav"><a href="/primer/the-loop/">← The Reframe</a><a class="nx" href="/primer/design/">The Design Layer →</a></div>
+<div class="tools">
+  <a href="/primer/the-future-of-drug-discovery.pdf">↓ Download the full primer (PDF)</a>
+  <a href="https://tools.bepresearch.com/lab-05dbe33a/">↗ The interactive biolab map</a>
+  <a href="/primer/">≡ All chapters</a>
+</div>
+<p class="disc">© BEP Holdings · Ben Pouladian. Research and commentary, not investment or medical advice.</p>
+</main>
+</body>
+</html>
