@@ -9,5 +9,11 @@
 /valuation/*
   Cache-Control: public, max-age=300, s-maxage=300
 
+# Primer is an UNLISTED private link (not on the landing page). Keep it out of search.
+/primer
+  X-Robots-Tag: noindex, nofollow
+/primer/*
+  X-Robots-Tag: noindex, nofollow
+
 /*.css
   Cache-Control: public, max-age=86400
